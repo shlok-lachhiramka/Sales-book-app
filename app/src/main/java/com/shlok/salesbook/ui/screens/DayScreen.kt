@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -141,9 +142,10 @@ fun DayScreen(vm: MainViewModel, modifier: Modifier = Modifier) {
         onError = { toast(it) },
     )
 
-    // Scroll to the newest line when one is added.
-    LaunchedEffect(state.sales.size) {
-        if (state.sales.isNotEmpty()) listState.animateScrollToItem(state.sales.lastIndex)
+    // Keep the newest line in view: scroll to the end of the list (stops at the bottom,
+    // so a short list doesn't jump).
+    LaunchedEffect(state.date, state.sales.size) {
+        if (state.sales.isNotEmpty()) listState.scrollBy(1_000_000f)
     }
 
     Scaffold(
