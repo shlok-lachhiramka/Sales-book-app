@@ -3,6 +3,7 @@ package com.shlok.salesbook
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -55,6 +56,10 @@ class ScreenshotTest {
 
     @Test fun screens() {
         seed(); settle()
+        val app = ApplicationProvider.getApplicationContext<SalesBookApp>()
+        println("DIAG sales today in DB: " + runBlocking { app.repository.salesFor(Dates.today()).size })
+        rule.onRoot().captureRoboImage("../screenshots/0-first-frame.png")
+        println("DIAG tree: " + rule.onRoot().printToString(maxDepth = 6).take(3000))
         rule.waitUntil(5_000) { rule.onAllNodesWithText("School Bag").fetchSemanticsNodes().isNotEmpty() }
         settle()
         rule.onRoot().captureRoboImage("../screenshots/1-sale-sheet.png")
