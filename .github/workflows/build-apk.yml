@@ -1,0 +1,33 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Unit tests and screenshots
+        run: ./gradlew --no-daemon testDebugUnitTest -Proborazzi.test.record=true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots/
+      - name: Build release APK
+        run: ./gradlew --no-daemon assembleRelease
+      - name: Rename APK
+        run: cp app/build/outputs/apk/release/app-release.apk SalesBook-${{ github.run_number }}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalesBook-apk
+          path: SalesBook-*.apk

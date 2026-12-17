@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.SalesBook" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FF1B5E20</item>
+        <item name="android:windowBackground">#FFF7F5EF</item>
+    </style>
+</resources>
