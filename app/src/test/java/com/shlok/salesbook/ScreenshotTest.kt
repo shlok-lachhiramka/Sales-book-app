@@ -2,11 +2,10 @@ package com.shlok.salesbook
 
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
-import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.shlok.salesbook.data.PaymentMode
 import com.shlok.salesbook.data.SaleEntry
 import com.shlok.salesbook.util.Dates
@@ -57,22 +56,22 @@ class ScreenshotTest {
         seed(); settle()
         rule.waitUntil(5_000) { rule.onAllNodesWithText("Pencil Box").fetchSemanticsNodes().isNotEmpty() }
         settle()
-        rule.onRoot().captureRoboImage("../screenshots/1-sale-sheet.png")
+        captureScreenRoboImage("../screenshots/1-sale-sheet.png")
 
         rule.onNodeWithText("End sale day").performClick(); settle()
-        rule.onRoot().captureRoboImage("../screenshots/2-end-day.png")
+        captureScreenRoboImage("../screenshots/2-end-day.png")
         rule.onNodeWithText("Not yet").performClick(); settle()
 
         rule.onNodeWithText("Pencil Box").performClick(); settle()
-        rule.onRoot().captureRoboImage("../screenshots/3-edit-sale.png")
+        captureScreenRoboImage("../screenshots/3-edit-sale.png")
         rule.activity.onBackPressedDispatcher.onBackPressed(); settle()
 
         rule.onNodeWithText("History").performClick(); settle()
-        rule.onRoot().captureRoboImage("../screenshots/4-history.png")
+        captureScreenRoboImage("../screenshots/4-history.png")
         rule.onNodeWithText("Months").performClick(); settle()
-        rule.onRoot().captureRoboImage("../screenshots/5-months.png")
+        captureScreenRoboImage("../screenshots/5-months.png")
 
         rule.onNodeWithText("Settings").performClick(); settle()
-        rule.onRoot().captureRoboImage("../screenshots/6-settings.png")
+        captureScreenRoboImage("../screenshots/6-settings.png")
     }
 }

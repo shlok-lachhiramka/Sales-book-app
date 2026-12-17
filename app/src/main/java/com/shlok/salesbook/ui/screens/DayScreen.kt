@@ -64,6 +64,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.first
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -142,10 +144,22 @@ fun DayScreen(vm: MainViewModel, modifier: Modifier = Modifier) {
         onError = { toast(it) },
     )
 
-    // Keep the newest line in view: scroll to the end of the list (stops at the bottom,
-    // so a short list doesn't jump).
+    // Keep the newest line in view, scrolling only as far as needed so earlier
+    // rows stay visible when everything fits.
     LaunchedEffect(state.date, state.sales.size) {
-        if (state.sales.isNotEmpty()) listState.scrollBy(1_000_000f)
+        val size = state.sales.size
+        if (size == 0) return@LaunchedEffect
+        snapshotFlow { listState.layoutInfo }.first { it.totalItemsCount == size }
+        fun lastItem() = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == size - 1 }
+        val limit = listState.layoutInfo.let { it.viewportEndOffset - it.afterContentPadding }
+        val last = lastItem()
+        if (last == null) {
+            listState.scrollToItem(size - 1)
+            val item = lastItem() ?: return@LaunchedEffect
+            listState.scrollBy(-(limit - item.offset - item.size).toFloat())
+        } else if (last.offset + last.size > limit) {
+            listState.scrollBy((last.offset + last.size - limit).toFloat())
+        }
     }
 
     Scaffold(
