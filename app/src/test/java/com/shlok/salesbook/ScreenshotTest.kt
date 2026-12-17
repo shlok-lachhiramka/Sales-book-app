@@ -58,7 +58,7 @@ class ScreenshotTest {
         settle()
         captureScreenRoboImage("../screenshots/1-sale-sheet.png")
 
-        rule.onNodeWithText("End sale day").performClick(); settle()
+        rule.onNodeWithText("End day").performClick(); settle()
         captureScreenRoboImage("../screenshots/2-end-day.png")
         rule.onNodeWithText("Not yet").performClick(); settle()
 
