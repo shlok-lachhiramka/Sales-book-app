@@ -111,7 +111,7 @@ private fun DaysList(days: List<DaySummary>, onOpenDay: (String) -> Unit) {
         items(filtered, key = { it.date }) { d ->
             SummaryCard(
                 title = Dates.relative(d.date),
-                subtitle = Dates.long(d.date) + " · ${d.count} sales",
+                subtitle = (if (Dates.relative(d.date) == Dates.short(d.date)) "" else Dates.short(d.date) + " · ") + "${d.count} sales",
                 total = d.total, cash = d.cash, online = d.online,
                 closed = d.isClosed,
                 onClick = { onOpenDay(d.date) },
@@ -130,7 +130,7 @@ private fun PeriodList(list: List<PeriodSummary>, label: (String) -> String, onC
         items(list, key = { it.period }) { p ->
             SummaryCard(
                 title = label(p.period),
-                subtitle = "${p.days} days · ${p.count} sales · avg ${rupees(p.total / p.days.coerceAtLeast(1))}/day",
+                subtitle = "${p.days} days · avg ${rupees(p.total / p.days.coerceAtLeast(1))}/day",
                 total = p.total, cash = p.cash, online = p.online,
                 closed = false,
                 onClick = { onClick(p) },

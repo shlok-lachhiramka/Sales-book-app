@@ -34,14 +34,13 @@ import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Today
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -200,40 +199,43 @@ fun DayScreen(vm: MainViewModel, modifier: Modifier = Modifier) {
                         else draft = EntryDraft(existing = entry)
                     },
                 )
-                if (!state.isClosed) {
-                    Column(
-                        Modifier.align(Alignment.BottomEnd).padding(16.dp),
-                        horizontalAlignment = Alignment.End,
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        FloatingActionButton(
-                            onClick = { draft = EntryDraft() },
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        ) { Icon(Icons.Filled.Add, contentDescription = "Type a sale") }
-                        ExtendedFloatingActionButton(
-                            onClick = listen,
-                            icon = { Icon(Icons.Filled.Mic, null, Modifier.size(28.dp)) },
-                            text = { Text("Speak", fontSize = 18.sp) },
-                            containerColor = MaterialTheme.colorScheme.secondary,
-                            contentColor = MaterialTheme.colorScheme.onSecondary,
-                        )
-                    }
-                }
             }
 
             Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
                 TotalsCard(state.totals)
                 Spacer(Modifier.height(8.dp))
                 if (!state.isClosed) {
-                    Button(
-                        onClick = { askClose = true },
-                        enabled = state.sales.isNotEmpty(),
-                        shape = RoundedCornerShape(16.dp),
-                        modifier = Modifier.fillMaxWidth().height(52.dp),
-                    ) {
-                        Icon(Icons.Outlined.Lock, null)
-                        Spacer(Modifier.width(8.dp))
-                        Text("End sale day")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Button(
+                            onClick = listen,
+                            shape = RoundedCornerShape(16.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.secondary,
+                                contentColor = MaterialTheme.colorScheme.onSecondary,
+                            ),
+                            modifier = Modifier.weight(1f).height(56.dp),
+                        ) {
+                            Icon(Icons.Filled.Mic, null, Modifier.size(26.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text("Speak", fontSize = 19.sp)
+                        }
+                        FilledTonalButton(
+                            onClick = { draft = EntryDraft() },
+                            shape = RoundedCornerShape(16.dp),
+                            contentPadding = PaddingValues(horizontal = 14.dp),
+                            modifier = Modifier.height(56.dp),
+                        ) {
+                            Icon(Icons.Filled.Add, null); Spacer(Modifier.width(4.dp)); Text("Type")
+                        }
+                        OutlinedButton(
+                            onClick = { askClose = true },
+                            enabled = state.sales.isNotEmpty(),
+                            shape = RoundedCornerShape(16.dp),
+                            contentPadding = PaddingValues(horizontal = 14.dp),
+                            modifier = Modifier.height(56.dp),
+                        ) {
+                            Icon(Icons.Outlined.Lock, null, Modifier.size(20.dp)); Spacer(Modifier.width(4.dp)); Text("End day")
+                        }
                     }
                 } else {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -404,7 +406,7 @@ private fun SheetTable(
         if (state.sales.isEmpty()) {
             EmptySheet(state.isClosed)
         } else {
-            LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 150.dp)) {
+            LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 8.dp)) {
                 itemsIndexed(state.sales, key = { _, s -> s.id }) { i, s ->
                     SaleRow(i + 1, s, striped = i % 2 == 1, onClick = { onRowClick(s) })
                 }
@@ -479,7 +481,7 @@ private fun EmptySheet(closed: Boolean) {
         if (!closed) {
             Spacer(Modifier.height(8.dp))
             Text(
-                "Tap Speak and say something like\n“School bag 2 piece 900 cash”\nor tap + to type it.",
+                "Tap Speak and say something like\n“School bag 2 piece 900 cash”\nor tap Type to write it.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

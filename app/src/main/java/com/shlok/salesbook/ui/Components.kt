@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,14 +53,14 @@ fun TotalsCard(totals: Totals, modifier: Modifier = Modifier, title: String = "T
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
     ) {
-        Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
+        Column(Modifier.padding(horizontal = 18.dp, vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(title, color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodyMedium)
                     Text(
                         rupees(totals.total),
                         color = Color.White,
-                        fontSize = 32.sp,
+                        fontSize = 30.sp,
                         fontWeight = FontWeight.Bold,
                     )
                 }
@@ -71,9 +70,7 @@ fun TotalsCard(totals: Totals, modifier: Modifier = Modifier, title: String = "T
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
-            Spacer(Modifier.height(10.dp))
-            HorizontalDivider(color = Color.White.copy(alpha = 0.25f))
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 TotalPill("Cash", totals.cash, Modifier.weight(1f))
                 TotalPill("Online", totals.online, Modifier.weight(1f))
@@ -87,7 +84,7 @@ private fun TotalPill(label: String, value: Double, modifier: Modifier) {
     Column(
         modifier
             .background(Color.White.copy(alpha = 0.14f), RoundedCornerShape(14.dp))
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = 14.dp, vertical = 6.dp),
     ) {
         Text(label, color = Color.White.copy(alpha = 0.85f), fontSize = 14.sp)
         Text(rupees(value), color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
