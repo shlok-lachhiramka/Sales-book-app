@@ -3,7 +3,6 @@ name: Build APK
 on:
   push:
     branches: [ "**" ]
-  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -16,21 +15,32 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
-      - name: Unit tests and screenshots
-        run: ./gradlew --no-daemon testDebugUnitTest -Proborazzi.test.record=true
+
+      - name: Voice parser tests
+        run: ./gradlew --no-daemon testDebugUnitTest --tests '*VoiceParserTest*'
+
+      - name: Build release APK
+        run: |
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk SalesBook-${{ github.run_number }}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SalesBook-apk
+          path: SalesBook-*.apk
+
+      # Screenshots of every screen. Robolectric downloads a large Android jar from
+      # Maven Central, which is sometimes rate-limited, so this never blocks the APK.
+      - name: Screenshots
+        continue-on-error: true
+        run: ./gradlew --no-daemon testDebugUnitTest --tests '*ScreenshotTest*' -Proborazzi.test.record=true
       - name: Print screenshots (for review tools that can't download artifacts)
         if: always()
-        run: for f in screenshots/*.png; do echo "SCREENSHOT $f $(base64 -w0 "$f")"; done || true
+        run: |
+          shopt -s nullglob
+          for f in screenshots/*.png; do echo "SCREENSHOT $f $(base64 -w0 "$f")"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: screenshots
           path: screenshots/
-      - name: Build release APK
-        run: ./gradlew --no-daemon assembleRelease
-      - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk SalesBook-${{ github.run_number }}.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: SalesBook-apk
-          path: SalesBook-*.apk
+          if-no-files-found: ignore

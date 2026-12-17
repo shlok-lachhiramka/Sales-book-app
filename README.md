@@ -31,7 +31,7 @@ recognition → download Hindi and English (India).
 
 - Kotlin, Jetpack Compose (Material 3), Room database.
 - `./gradlew assembleRelease` builds `app/build/outputs/apk/release/app-release.apk`.
-- `./gradlew testDebugUnitTest` runs the voice parser tests; add
+- `./gradlew testDebugUnitTest` runs the voice parser and screenshot tests; add
   `-Proborazzi.test.record=true` to also save screenshots of every screen to `screenshots/`.
 - Voice parsing rules live in `app/src/main/java/com/shlok/salesbook/voice/VoiceParser.kt`.
 - When the database changes, bump the version in `AppDatabase` and add a migration so
